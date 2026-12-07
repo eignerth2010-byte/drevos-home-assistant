@@ -1,5 +1,7 @@
 # Einfach starten – Pi und Home-Assistant-Integration installieren
 
+**Bereits installiert?** [Pi aktualisieren, Fernwartung einschalten und Displaywerte prüfen](MAINTENANCE.de.md). Der neue Kurzbefehl lautet `sudo drevos-update`; ältere Installationen benötigen zuerst die dort beschriebene einmalige Vorbereitung.
+
 [English](INSTALLATION.en.md) · [Welcher Pi und welches Kabel?](HARDWARE.md) · [HA und App zusammen verwenden](HA-UND-APP.de.md)
 
 Diese Anleitung verbindet einen Drevos-Ofen über einen Raspberry Pi mit einem bereits eingerichteten Home Assistant. Die Pi-Software wird auf **Raspberry Pi OS** installiert; die Pi-Befehle gehören nicht in das Terminal eines anderen HA-Rechners mit Home Assistant OS.

@@ -63,3 +63,6 @@ MIT versions retain their rights, including commercial use and resale.
 Catalog submission concerns the MIT HA component only; Marketplace/HACS installs
 `custom_components/drevos`, not the separately licensed external Pi gateway.
 Acceptance still requires successful checks and maintainer review.
+
+
+The Pi-only `drevos_maintenance/` and `cloud_agent/` packages use their included Thomas Eigner Free Use LICENSE files, as does `drevos_gateway/`. The Home Assistant integration and dashboard card remain MIT. / Die zusätzlichen Pi-Pakete unterliegen ihren beigefügten Free-Use-Lizenzen; HA-Integration und Karte bleiben MIT.
