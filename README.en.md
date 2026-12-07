@@ -1,5 +1,8 @@
 # Drevos Smoker – complete English guide
 
+**Remote maintenance and D300–D319 verification (0.7.0 / Pi 0.2.0):** [Simple setup and update guide](docs/MAINTENANCE.en.md). Owner-activated temporary full access, no extra account or VPN.
+
+
 **New recipes without another application update:** [Shared catalog guide](docs/ONLINE-RECIPES.en.md). Install app 0.5.0 / HA 0.3.0 once.
 
 **Since 0.2.0:** 40 recipes with product photos and separately selected phases. Transfer values explicitly and start each phase yourself; no automatic next phase. [Recipe guide](docs/RECIPES.en.md).

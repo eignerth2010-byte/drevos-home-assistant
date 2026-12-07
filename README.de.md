@@ -1,5 +1,8 @@
 # Drevos Smoker – deutsche Anleitung
 
+**Fernwartung und Werteprüfung D300–D319 (0.7.0 / Pi 0.2.0):** [Einfache Einrichtung und Pi-Update](docs/MAINTENANCE.de.md). Zeitlich begrenzter Vollzugriff nur nach Aktivierung, ohne zusätzliches Konto oder VPN.
+
+
 **Neue Rezepte ohne weiteres App-Update:** [So funktioniert der gemeinsame Rezeptkatalog](docs/ONLINE-RECIPES.de.md). Einmalig App 0.5.0 / HA 0.3.0 installieren.
 
 **Seit 0.2.0:** 40 Rezepte mit Produktbildern und einzeln wählbaren Phasen. Werte ausdrücklich übertragen und jede Phase selbst starten; kein automatischer Wechsel. [Rezept-Anleitung](docs/RECIPES.de.md).

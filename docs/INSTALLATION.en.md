@@ -1,5 +1,7 @@
 # Easy setup – install the Pi and Home Assistant integration
 
+**Already installed?** [Update the Pi, enable maintenance and compare display readings](MAINTENANCE.en.md). The new short command is `sudo drevos-update`; older installations need the one-time bootstrap described there first.
+
 [Deutsch](INSTALLATION.de.md) · [Pi and cable requirements](HARDWARE.md) · [Use HA and the app together](HA-UND-APP.en.md)
 
 This guide connects a verified Drevos controller to an existing Home Assistant through a Raspberry Pi. Run the Pi commands on **Raspberry Pi OS**, not on a different Home Assistant OS computer.
