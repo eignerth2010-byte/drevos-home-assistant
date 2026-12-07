@@ -1,5 +1,8 @@
 # Drevos Smoker for Home Assistant
 
+**Remote maintenance and D300–D319 verification (0.7.0 / Pi 0.2.0):** [Simple setup and update guide](docs/MAINTENANCE.en.md). Owner-activated temporary full access, no extra account or VPN.
+
+
 **[Rezepte ohne weitere App-Updates / Shared recipe catalog](docs/ONLINE-RECIPES.de.md)** · **[English](docs/ONLINE-RECIPES.en.md)**
 
 <!-- ha-marketplace:exclude-start -->
