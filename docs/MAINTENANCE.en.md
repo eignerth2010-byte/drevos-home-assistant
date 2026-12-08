@@ -1,5 +1,8 @@
 # Remote maintenance and installation verification
 
+**Home Assistant 0.4.0+:** Owner comparison and maintenance are also available without a phone app under **Drevos → Setup & maintenance**. [Step-by-step HA guide](HA-MAINTENANCE.en.md).
+
+
 [Deutsch](MAINTENANCE.de.md) · [Hardware](HARDWARE.md) · [Installation](INSTALLATION.en.md)
 
 App/Web App **0.7.0** and Pi gateway **0.2.0** add optional remote maintenance. Access starts **disabled**. A separate service accepts protected local owner requests; it opens the external maintenance connection only after an explicit grant. Normal oven pairing is retained.

@@ -1,5 +1,6 @@
 /* Drevos Smoker Panel — MIT License; see ../LICENSE. */
-import './drevos-smoker-card.js?v=0.3.0';
+import './drevos-smoker-card.js?v=0.4.0';
+import './drevos-maintenance.js?v=0.4.0';
 
 class DrevosSmokerPanel extends HTMLElement {
   constructor() {
@@ -22,13 +23,20 @@ class DrevosSmokerPanel extends HTMLElement {
         @media(max-width:600px) {main {padding:12px 8px;} .ovens {gap:12px;}}
       </style>
       <div class="layout"><header><button type="button" aria-label="Toggle sidebar">☰</button><h1>Drevos</h1></header>
-      <main><div class="empty" role="status"></div><div class="ovens"></div></main></div>`;
+      <main><button class="maintenance-button" type="button" hidden></button><div class="empty" role="status"></div><div class="ovens"></div><div class="maintenance-host" hidden></div></main></div>`;
     this._container = this.shadowRoot.querySelector('.ovens');
     this._empty = this.shadowRoot.querySelector('.empty');
     this._menu = this.shadowRoot.querySelector('button');
     this._menu.addEventListener('click', () => this.dispatchEvent(new CustomEvent(
       'hass-toggle-menu', {bubbles: true, composed: true}
     )));
+    this._maintenanceButton = this.shadowRoot.querySelector('.maintenance-button');
+    this._maintenanceHost = this.shadowRoot.querySelector('.maintenance-host');
+    this._maintenanceButton.style.cssText = 'font:inherit;border:1px solid var(--divider-color,#aaa);border-radius:10px;padding:8px 16px;margin:0 0 16px;';
+    this._maintenanceButton.addEventListener('click', () => {
+      this._maintenanceOpen = !this._maintenanceOpen;
+      this._syncMaintenance();
+    });
   }
 
   set panel(value) {
@@ -45,6 +53,7 @@ class DrevosSmokerPanel extends HTMLElement {
       : 'No configured Drevos ovens are available.';
     this._syncCards();
     for (const card of this._cards.values()) card.hass = value;
+    this._syncMaintenance();
   }
 
   _syncCards() {
@@ -78,6 +87,30 @@ class DrevosSmokerPanel extends HTMLElement {
       }
     }
     this._empty.hidden = this._cards.size > 0;
+    this._syncMaintenance();
+  }
+
+  _syncMaintenance() {
+    const admin = this._hass?.user?.is_admin === true;
+    const de = this._hass?.language?.startsWith('de');
+    this._maintenanceButton.hidden = !admin || !this._cards.size;
+    if (!admin || !this._cards.size) this._maintenanceOpen = false;
+    this._maintenanceButton.textContent = this._maintenanceOpen
+      ? (de ? 'Zur Ofenbedienung' : 'Back to oven controls')
+      : (de ? 'Einrichtung & Wartung' : 'Setup & maintenance');
+    this._container.hidden = !!this._maintenanceOpen;
+    this._maintenanceHost.hidden = !this._maintenanceOpen;
+    if (this._maintenanceOpen && !this._maintenance) {
+      this._maintenance = document.createElement('drevos-maintenance');
+      this._maintenanceHost.append(this._maintenance);
+    }
+    if (this._maintenance) {
+      this._maintenance.hass = this._hass;
+      this._maintenance.gateways = [...this._cards.keys()].map(id => ({
+        id, name: this._panel.config.gateways.find(item => item?.id === id)?.name || 'Drevos'
+      }));
+      this._maintenance.active = !!this._maintenanceOpen;
+    }
   }
 }
 

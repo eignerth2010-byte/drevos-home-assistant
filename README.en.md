@@ -1,5 +1,8 @@
 # Drevos Smoker – complete English guide
 
+**New in HA 0.4.0:** [Setup & maintenance directly in Home Assistant](docs/HA-MAINTENANCE.en.md): display comparison, temperature-register discovery and explicit owner support grants for administrators. Requires Pi gateway 0.2.0 or newer.
+
+
 **Remote maintenance and D300–D319 verification (0.7.0 / Pi 0.2.0):** [Simple setup and update guide](docs/MAINTENANCE.en.md). Owner-activated temporary full access, no extra account or VPN.
 
 
@@ -144,7 +147,7 @@ The card includes temperatures, targets, smoke level, both fans, heating, smoke/
 In storage resource mode, the integration registers the bundled JavaScript automatically. Fully reload the browser after first installation. If manual resource registration is needed, add this **JavaScript module** under dashboard resources:
 
 ```text
-/drevos_static/drevos-smoker-card.js?v=0.3.0
+/drevos_static/drevos-smoker-card.js?v=0.4.0
 ```
 
 In YAML resource mode, add the same module URL to the existing resource list. The integration does not edit that list. Avoid duplicate registrations. The version parameter changes on releases so browsers fetch fresh code.
@@ -178,15 +181,15 @@ Select **Info** in the Drevos card for creator Thomas Eigner, the HA integration
 
 ## 7. Update and roll back
 
-**Previously: 0.1.5** automatically registers **Drevos** in the HA sidebar. Open the complete controls without creating another dashboard. Multiple ovens are separate, and the page remains available during connection failures. [Sidebar and troubleshooting](docs/SIDEBAR.md). The Pi gateway remains 0.1.1.
+**Previously: 0.1.5** automatically registers **Drevos** in the HA sidebar. Open the complete controls without creating another dashboard. Multiple ovens are separate, and the page remains available during connection failures. [Sidebar and troubleshooting](docs/SIDEBAR.md). The Pi gateway remained at 0.1.1 for that earlier HA release.
 
-HA version **0.1.3** adds **Oven / Info** tabs, creator details, optional PayPal support, a visible version and **What’s new?**. The setup information displayed inside HA and these guides are also updated. The earlier 0.1.2 release removed the superseded mobile prototype. The standalone app is maintained only in the separate [app repository](https://github.com/eignerth2010-byte/drevos-app). The Pi gateway remains at 0.1.1.
+HA version **0.1.3** adds **Oven / Info** tabs, creator details, optional PayPal support, a visible version and **What’s new?**. The setup information displayed inside HA and these guides are also updated. The earlier 0.1.2 release removed the superseded mobile prototype. The standalone app is maintained only in the separate [app repository](https://github.com/eignerth2010-byte/drevos-app). The Pi gateway remained at 0.1.1 for that earlier HA release.
 
-Version **0.1.1** includes gateway 0.1.1, shared with the standalone app. Overlapping HA commands and writes to a busy serial connection are refused, not queued. Action errors are available in German and English. Existing entities and dashboard configuration are preserved. If the app setup already installed gateway 0.1.1, only this HA update is needed; no Pi reinstallation is required.
+Version **0.1.1** includes gateway 0.1.1, shared with the standalone app. Overlapping HA commands and writes to a busy serial connection are refused, not queued. Action errors are available in German and English. Existing entities and dashboard configuration are preserved. If the app setup already installed gateway 0.1.1, only the HA 0.1.1 update was needed for that earlier release.
 
 The current [standalone Android/iOS app](https://github.com/eignerth2010-byte/drevos-app) does not require Home Assistant. Both connections use the same local gateway service; never open the PLC port with a second service.
 
-For **0.3.0**, update through Marketplace/HACS or replace the complete `custom_components/drevos` folder in HA with the new package. Restart HA, fully reload the browser, then open **Drevos** in the sidebar. The existing Pi gateway 0.1.1 needs no change. HA and app versions are numbered independently.
+For **0.4.0**, update through Marketplace/HACS or replace the complete `custom_components/drevos` folder in HA with the new package. Restart HA, fully reload the browser, then open **Drevos** in the sidebar. Setup & maintenance require Pi gateway 0.2.0 or newer; an already updated Pi needs no further change. HA and app versions are numbered independently.
 
 Back up the private Pi configuration and HA configuration first. Public releases contain no personal settings.
 
@@ -200,7 +203,7 @@ sudo sh scripts/install-gateway.sh
 sudo systemctl start drevos-gateway.service
 ```
 
-The installer preserves an existing `/etc/drevos/gateway.json`. Update HA files through the store or replace `custom_components/drevos`, then restart HA and reload the browser. To roll back the HA integration, install the earlier version through the store and restart HA. When sharing the gateway with the standalone app, retain gateway 0.1.1. Preserve private configuration.
+The installer preserves an existing `/etc/drevos/gateway.json`. Update HA files through the store or replace `custom_components/drevos`, then restart HA and reload the browser. To roll back the HA integration, install the earlier version through the store and restart HA. HA and the standalone app share the same gateway; setup & maintenance require gateway 0.2.0 or newer. Preserve private configuration.
 
 ## 8. Troubleshooting
 

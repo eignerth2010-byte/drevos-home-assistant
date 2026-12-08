@@ -8,12 +8,13 @@
   "dependencies": [
     "frontend",
     "http",
-    "lovelace"
+    "lovelace",
+    "websocket_api"
   ],
   "documentation": "https://github.com/eignerth2010-byte/drevos-home-assistant",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/eignerth2010-byte/drevos-home-assistant/issues",
   "requirements": [],
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

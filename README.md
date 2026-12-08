@@ -1,5 +1,8 @@
 # Drevos Smoker for Home Assistant
 
+**Neu in HA 0.4.0:** [Einrichtung & Wartung direkt in Home Assistant](docs/HA-MAINTENANCE.de.md): Displayvergleich, Temperaturadresssuche und ausdrücklich freigegebene Fernwartung für Administratoren. Pi-Gateway 0.2.0 oder neuer erforderlich.
+
+
 **Remote maintenance and D300–D319 verification (0.7.0 / Pi 0.2.0):** [Simple setup and update guide](docs/MAINTENANCE.en.md). Owner-activated temporary full access, no extra account or VPN.
 
 
@@ -33,9 +36,9 @@ Home Assistant 2026.11+: Marketplace · [Open in HACS on older installations](ht
 
 Native, local Home Assistant integration for **one verified Drevos FX3U controller profile**, with a Raspberry Pi serial gateway and a bundled smoker-style dashboard card. The HA connection runs locally without a cloud service; private personal use is free.
 
-**Community project, version 0.3.0. Not an official Drevos or Mitsubishi product.** Compatibility is defined by the register profile, not by the Drevos badge on an oven. Other controllers must be checked before enabling writes.
+**Community project, version 0.4.0. Not an official Drevos or Mitsubishi product.** Compatibility is defined by the register profile, not by the Drevos badge on an oven. Other controllers must be checked before enabling writes.
 
-**Version 0.3.0** adds shared online recipe updates and a saved offline catalog. [How it works](docs/ONLINE-RECIPES.en.md). Version 0.2.0 introduced 40 recipes with restored photos and separately selected phases. Transfer numeric settings explicitly, then start controls yourself; no automatic next phase. [Recipe guide](docs/RECIPES.en.md). Since **0.1.5**, the integration adds **Drevos** to the HA sidebar automatically, with the complete smoker controls. No separate dashboard is required; existing dashboard cards still work. [Sidebar and troubleshooting / Seitenleiste](docs/SIDEBAR.md). The Pi gateway remains 0.1.1.
+**Version 0.4.0** adds admin-only setup verification and optional maintenance directly in HA. [Guide](docs/HA-MAINTENANCE.en.md). Version 0.3.0 added shared online recipe updates and a saved offline catalog. [How it works](docs/ONLINE-RECIPES.en.md). Version 0.2.0 introduced 40 recipes with restored photos and separately selected phases. Transfer numeric settings explicitly, then start controls yourself; no automatic next phase. [Recipe guide](docs/RECIPES.en.md). Since **0.1.5**, the integration adds **Drevos** to the HA sidebar automatically, with the complete smoker controls. No separate dashboard is required; existing dashboard cards still work. [Sidebar and troubleshooting / Seitenleiste](docs/SIDEBAR.md). The new setup and maintenance page requires Pi gateway 0.2.0 or newer.
 
 ## What is included
 
@@ -81,7 +84,7 @@ The original PLC project, its export, photographs, credentials and installation-
 
 ## Separate standalone app
 
-The current [standalone Android/iOS and Web App](https://github.com/eignerth2010-byte/drevos-app) is maintained in its own repository and works independently of Home Assistant. This repository contains only the HA integration, its dashboard card and local Pi gateway. Both connections can use gateway 0.1.1; only that gateway opens the PLC serial port. This HA update does not require reinstalling an existing gateway 0.1.1. Follow [the combined-use guide](docs/HA-UND-APP.en.md) when adding either client; LAN binding and the app bridge's local URL must agree.
+The current [standalone Android/iOS and Web App](https://github.com/eignerth2010-byte/drevos-app) is maintained in its own repository and works independently of Home Assistant. This repository contains the HA integration, its dashboard card and shared local Pi software. Both clients use the same gateway; only it opens the PLC serial port. The new HA setup/maintenance page requires Pi gateway 0.2.0 or newer. An already updated Pi retains its configuration and pairing. Follow [the combined-use guide](docs/HA-UND-APP.en.md) when adding either client; LAN binding and the app bridge's local URL must agree.
 
 Die [eigenständige Android-/iOS- und Web-App](https://github.com/eignerth2010-byte/drevos-app) hat ein eigenes Repository. Dieses Projekt enthält ausschließlich die HA-Integration, ihre Dashboard-Karte und das lokale Pi-Gateway.
 

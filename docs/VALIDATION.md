@@ -1,5 +1,16 @@
 # Validation / Prüfstand
 
+## 2026-12-08 – HA 0.4.0 setup & maintenance
+
+- Local checks: 95 Python tests passed, eight Linux-only tests skipped on Windows; 46 Node card/panel/recipe/maintenance tests passed. New server tests exercise active-admin authorization before any gateway access, exact gateway selection, old Pi/changed identity rejection, bounded owner schemas, private-code response-only handling, configuration preservation and non-retried errors.
+- New UI state tests cover explicit consent, one grant on double submission, expiry/code clearing, stop during a slow comparison, stale status after stop, gateway changes, background cleanup, uncertain requests, old Pi guidance, expired reports, retained drafts and duplicate register matches.
+- The actual bundled panel, card and maintenance module ran in an isolated Chromium fixture. Fifteen comparison selections and the entered decimal-comma value were preserved and saved to the mock Pi. A focused input/caret survived paced HA updates. D301/D311 duplicates did not alter the mock mapping; an independent unique-core scenario adopted D302 only in the mock.
+- Owner grant sent exactly `full-system-access` and 900 seconds. Leaving and returning recovered the same mock session; stop sent once and cleared the code. A separate five-second mock expiry exercised the real visible countdown without an automatic stop/write. Old-Pi guidance and loss of admin access were exercised. The 390 x 844 viewport is a Chromium layout simulation, not physical iPhone validation.
+- Fixture HTTP allowed only copied public frontend resources; POST was rejected and no upstream forwarding existed. CSP blocked inert external GET, POST, WebSocket and Worker probes. All owner mutations were explicit mock intents, not actual Pi/SPS writes. The fixture used no HA credentials, gateway secrets or valid support code.
+- The existing Pi 0.2.0 owner API is reused. No new Pi, relay, app or live HA installation change was performed for this HA release. The user installs HA themselves. Actual HA runtime installation and physical device controls remain separate validation; server stubs and browser mocks do not establish those checks.
+- HA integration/card/interface remain MIT; separate Pi/app licenses remain unchanged. Codes are not exposed as entities, attributes or Recorder entries.
+
+
 ## 2026-11-25 – HA 0.1.5 integrated sidebar
 
 - 48 Python tests and 24 Node card/panel tests pass locally; Python compile and JavaScript syntax checks pass.
