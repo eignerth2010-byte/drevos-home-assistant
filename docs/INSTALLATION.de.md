@@ -1,5 +1,8 @@
 # Einfach starten – Pi und Home-Assistant-Integration installieren
 
+**Neu ab HA 0.4.0:** [Wertevergleich und Fernwartung in HA öffnen](HA-MAINTENANCE.de.md). Dafür Pi-Gateway 0.2.0 oder neuer verwenden; als HA-Administrator unter Drevos → Einrichtung & Wartung öffnen.
+
+
 **Bereits installiert?** [Pi aktualisieren, Fernwartung einschalten und Displaywerte prüfen](MAINTENANCE.de.md). Der neue Kurzbefehl lautet `sudo drevos-update`; ältere Installationen benötigen zuerst die dort beschriebene einmalige Vorbereitung.
 
 [English](INSTALLATION.en.md) · [Welcher Pi und welches Kabel?](HARDWARE.md) · [HA und App zusammen verwenden](HA-UND-APP.de.md)

@@ -1,5 +1,8 @@
 # Easy setup – install the Pi and Home Assistant integration
 
+**New in HA 0.4.0:** [Open verification and maintenance in HA](HA-MAINTENANCE.en.md). Requires Pi gateway 0.2.0 or newer; sign in as an HA administrator and open Drevos → Setup & maintenance.
+
+
 **Already installed?** [Update the Pi, enable maintenance and compare display readings](MAINTENANCE.en.md). The new short command is `sudo drevos-update`; older installations need the one-time bootstrap described there first.
 
 [Deutsch](INSTALLATION.de.md) · [Pi and cable requirements](HARDWARE.md) · [Use HA and the app together](HA-UND-APP.en.md)

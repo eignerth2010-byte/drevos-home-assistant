@@ -1,5 +1,8 @@
 # Fernwartung und Werteprüfung
 
+**Home Assistant ab 0.4.0:** Der Wertevergleich und die Wartungsfreigabe sind auch ohne Handy-App direkt unter **Drevos → Einrichtung & Wartung** verfügbar. [HA-Schritt-für-Schritt-Anleitung](HA-MAINTENANCE.de.md).
+
+
 [English](MAINTENANCE.en.md) · [Materialliste](HARDWARE.md) · [Pi und App installieren](INSTALLATION.de.md)
 
 Mit App/Web-App **0.7.0** und Pi-Gateway **0.2.0** gibt es eine freiwillige Fernwartung. Sie ist nach Installation **ausgeschaltet**. Ein zusätzlicher Hintergrunddienst nimmt lokal Anfragen entgegen; eine Verbindung für den Wartenden öffnet er erst nach deiner Freigabe. Die normale Ofenkopplung bleibt erhalten.
