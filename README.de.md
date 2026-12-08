@@ -1,5 +1,8 @@
 # Drevos Smoker – deutsche Anleitung
 
+**Neu in HA 0.4.0:** [Einrichtung & Wartung direkt in Home Assistant](docs/HA-MAINTENANCE.de.md): Displayvergleich, Temperaturadresssuche und ausdrücklich freigegebene Fernwartung für Administratoren. Pi-Gateway 0.2.0 oder neuer erforderlich.
+
+
 **Fernwartung und Werteprüfung D300–D319 (0.7.0 / Pi 0.2.0):** [Einfache Einrichtung und Pi-Update](docs/MAINTENANCE.de.md). Zeitlich begrenzter Vollzugriff nur nach Aktivierung, ohne zusätzliches Konto oder VPN.
 
 
@@ -146,7 +149,7 @@ Die Karte enthält Isttemperaturen, Sollwerte, Rauchstärke, beide Lüfter, Heiz
 Die Integration registriert die Kartenressource bei einem Dashboard im Speichermodus automatisch. Falls die Karte nach der Erstinstallation fehlt, den Browser vollständig neu laden. Falls nötig unter Dashboard-Ressourcen eine **JavaScript-Modul**-Ressource eintragen:
 
 ```text
-/drevos_static/drevos-smoker-card.js?v=0.3.0
+/drevos_static/drevos-smoker-card.js?v=0.4.0
 ```
 
 Bei YAML-Ressourcenverwaltung diesen Pfad in der vorhandenen Ressourcenliste eintragen; eine automatische Änderung dieser Liste erfolgt nicht. Keine doppelte Ressource hinzufügen. Die neue Versionsnummer im URL-Parameter sorgt nach Updates für frischen Code.
@@ -180,15 +183,15 @@ In der Drevos-Karte **Info** wählen. Dort stehen Thomas Eigner als Ersteller, d
 
 ## 7. Aktualisieren
 
-**Zuvor: 0.1.5** ergänzt den automatisch registrierten **Drevos**-Eintrag in der HA-Seitenleiste. Die vollständige Bedienung ist damit ohne zusätzliches Dashboard erreichbar. Mehrere Öfen werden getrennt dargestellt; die Ansicht bleibt bei Verbindungsproblemen verfügbar. [Seitenleiste und Fehlerhilfe](docs/SIDEBAR.md). Das Pi-Gateway bleibt auf 0.1.1.
+**Zuvor: 0.1.5** ergänzt den automatisch registrierten **Drevos**-Eintrag in der HA-Seitenleiste. Die vollständige Bedienung ist damit ohne zusätzliches Dashboard erreichbar. Mehrere Öfen werden getrennt dargestellt; die Ansicht bleibt bei Verbindungsproblemen verfügbar. [Seitenleiste und Fehlerhilfe](docs/SIDEBAR.md). Für diese damalige HA-Version blieb das Pi-Gateway 0.1.1 unverändert.
 
-HA-Version **0.1.3** ergänzt die Karte um **Ofen / Info**, deinen Erstellerhinweis, einen freiwilligen PayPal-Spendenbutton, sichtbare Versionsnummer und **Was ist neu?**. Auch die in HA angezeigte Einrichtungsbeschreibung und diese Anleitungen sind aktualisiert. Die frühere Version 0.1.2 hat den alten Mobile-Prototyp entfernt. Die eigenständige App wird ausschließlich im separaten [App-Repository](https://github.com/eignerth2010-byte/drevos-app) gepflegt. Das Pi-Gateway bleibt auf 0.1.1.
+HA-Version **0.1.3** ergänzt die Karte um **Ofen / Info**, deinen Erstellerhinweis, einen freiwilligen PayPal-Spendenbutton, sichtbare Versionsnummer und **Was ist neu?**. Auch die in HA angezeigte Einrichtungsbeschreibung und diese Anleitungen sind aktualisiert. Die frühere Version 0.1.2 hat den alten Mobile-Prototyp entfernt. Die eigenständige App wird ausschließlich im separaten [App-Repository](https://github.com/eignerth2010-byte/drevos-app) gepflegt. Für diese damalige HA-Version blieb das Pi-Gateway 0.1.1 unverändert.
 
-Version **0.1.1** enthält das mit der eigenständigen App gemeinsame Gateway 0.1.1. Gleichzeitige HA-Bedienbefehle und Schreibzugriffe auf eine belegte serielle Verbindung werden abgelehnt und nicht vorgemerkt. Fehlermeldungen gibt es auf Deutsch und Englisch. Bestehende Entitäten und Dashboard-Konfigurationen bleiben erhalten. Ist Gateway 0.1.1 durch die App bereits installiert, genügt dieses HA-Update; der Pi braucht dafür keine erneute Installation.
+Version **0.1.1** enthält das mit der eigenständigen App gemeinsame Gateway 0.1.1. Gleichzeitige HA-Bedienbefehle und Schreibzugriffe auf eine belegte serielle Verbindung werden abgelehnt und nicht vorgemerkt. Fehlermeldungen gibt es auf Deutsch und Englisch. Bestehende Entitäten und Dashboard-Konfigurationen bleiben erhalten. Ist Gateway 0.1.1 durch die App bereits installiert, genügte damals das HA-Update auf 0.1.1; der Pi brauchte dafür keine erneute Installation.
 
 Die aktuelle [eigenständige Android-/iOS-App](https://github.com/eignerth2010-byte/drevos-app) benötigt kein Home Assistant. Beide Anbindungen verwenden denselben lokalen Gateway-Dienst; kein zweiter Dienst darf den SPS-Port öffnen.
 
-Für **0.3.0** über Marketplace/HACS aktualisieren oder den kompletten Ordner `custom_components/drevos` aus dem neuen Paket in HA ersetzen. HA neu starten und die Browserseite neu laden; anschließend links **Drevos** öffnen. Das bestehende Pi-Gateway 0.1.1 benötigt dafür keine Änderung. Die HA- und App-Versionsnummern laufen getrennt.
+Für **0.4.0** über Marketplace/HACS aktualisieren oder den kompletten Ordner `custom_components/drevos` aus dem neuen Paket in HA ersetzen. HA neu starten und die Browserseite neu laden; anschließend links **Drevos** öffnen. Für Einrichtung & Wartung muss der Pi Gateway 0.2.0 oder neuer verwenden; bereits aktualisierte Pis benötigen dafür keine weitere Änderung. Die HA- und App-Versionsnummern laufen getrennt.
 
 Vor einem Update die private Pi-Konfiguration und HA-Konfiguration sichern. Öffentliche Releases enthalten keine persönlichen Einstellungen.
 
@@ -202,7 +205,7 @@ sudo sh scripts/install-gateway.sh
 sudo systemctl start drevos-gateway.service
 ```
 
-Eine vorhandene `/etc/drevos/gateway.json` wird vom Installer beibehalten. Die HA-Dateien über den Store aktualisieren oder `custom_components/drevos` ersetzen, anschließend HA neu starten. Nach einer Kartenaktualisierung Browser neu laden. Für eine Rückkehr der HA-Integration die vorherige Version im Store installieren und HA neu starten. Bei gemeinsamer Nutzung mit der eigenständigen App das Gateway 0.1.1 beibehalten. Private Konfigurationen nicht überschreiben.
+Eine vorhandene `/etc/drevos/gateway.json` wird vom Installer beibehalten. Die HA-Dateien über den Store aktualisieren oder `custom_components/drevos` ersetzen, anschließend HA neu starten. Nach einer Kartenaktualisierung Browser neu laden. Für eine Rückkehr der HA-Integration die vorherige Version im Store installieren und HA neu starten. HA und App verwenden weiterhin dasselbe Gateway; für Einrichtung & Wartung wird Gateway 0.2.0 oder neuer benötigt. Private Konfigurationen nicht überschreiben.
 
 ## 8. Fehler finden
 
