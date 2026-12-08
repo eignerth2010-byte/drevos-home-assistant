@@ -4,10 +4,12 @@ from .api import DrevosClient, DrevosError, DrevosAuthError
 from .const import DOMAIN, PLATFORMS, PROFILE, API_VERSION
 from .coordinator import DrevosCoordinator
 from .frontend import async_setup_frontend, async_add_entry, async_remove_entry as async_remove_frontend_entry
+from .maintenance import async_setup_maintenance
 from homeassistant.exceptions import ConfigEntryNotReady, ConfigEntryAuthFailed
 
 async def async_setup(hass, config):
     """Make the sidebar available even while an oven is temporarily offline."""
+    async_setup_maintenance(hass)
     await async_setup_frontend(hass)
     for entry in hass.config_entries.async_entries(DOMAIN):
         if entry.disabled_by is None:
@@ -16,6 +18,7 @@ async def async_setup(hass, config):
 
 
 async def async_setup_entry(hass, entry):
+    async_setup_maintenance(hass)
     await async_setup_frontend(hass)
     async_add_entry(hass, entry)
     client = DrevosClient(async_get_clientsession(hass), entry.data["url"], entry.data["token"])
