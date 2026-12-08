@@ -6,16 +6,16 @@ const source = fs.readFileSync('custom_components/drevos/www/drevos-smoker-panel
 
 function fixture() {
   class Node {
-    constructor() { this.children = []; this.attributes = {}; this.listeners = {}; }
+    constructor() { this.children = []; this.attributes = {}; this.listeners = {}; this.style={}; }
     append(child) { this.children.push(child); child.parent = this; }
     remove() { this.parent.children = this.parent.children.filter(child => child !== this); }
     setAttribute(name, value) { this.attributes[name] = value; }
     addEventListener(name, listener) { this.listeners[name] = listener; }
   }
-  const container = new Node(), empty = new Node(), menu = new Node();
+  const container = new Node(), empty = new Node(), menu = new Node(), maintenanceButton = new Node(), maintenanceHost = new Node();
   class Element extends Node {
     attachShadow() {
-      this.shadowRoot = {querySelector: selector => ({'.ovens': container, '.empty': empty, button: menu})[selector]};
+      this.shadowRoot = {querySelector: selector => ({'.ovens': container, '.empty': empty, button: menu, '.maintenance-button':maintenanceButton, '.maintenance-host':maintenanceHost})[selector]};
     }
     dispatchEvent(event) { this.event = event; }
   }
@@ -24,20 +24,21 @@ function fixture() {
   }
   const classes = new Map();
   const context = {HTMLElement: Element, document: {createElement: tag => {
-    assert.equal(tag, 'drevos-smoker-card'); return new Card();
+    if(tag==='drevos-maintenance')return new Node(); assert.equal(tag, 'drevos-smoker-card'); return new Card();
   }}, customElements: {get: key => classes.get(key), define: (key, value) => classes.set(key, value)},
   CustomEvent: class {constructor(type, options) { this.type = type; Object.assign(this, options); }}};
-  const executable = source.replace(/^import [^\n]+;\s*$/m, '');
+  const executable = source.replace(/^import [^\n]+;\s*$/gm, '');
   vm.runInNewContext(executable, context);
   const Constructor = classes.get('drevos-smoker-panel');
   const panel = new Constructor();
-  return {panel, container, empty, menu, classes, context, executable};
+  return {panel, container, empty, menu, classes, context, executable, maintenanceButton, maintenanceHost};
 }
 
 test('panel imports the same local versioned card as the integration resource', () => {
   const version = JSON.parse(fs.readFileSync('custom_components/drevos/manifest.json', 'utf8')).version;
   assert.ok(source.includes(`import './drevos-smoker-card.js?v=${version}';`));
-  assert.equal((source.match(/^import /gm) || []).length, 1);
+  assert.equal((source.match(/^import /gm) || []).length, 2);
+  assert.ok(source.includes(`import './drevos-maintenance.js?v=${version}';`));
 });
 
 test('each oven is explicitly bound to its own gateway; updates retain drafts and card instances', () => {
@@ -119,4 +120,20 @@ test('panel metadata arriving before hass waits for the first localized context'
   panel.hass = {language: 'de', states: {}};
   assert.equal(container.children.length, 1);
   assert.equal(container.children[0].hass.language, 'de');
+});
+
+
+test('maintenance is visible only to admins and preserves explicit multi-oven binding',()=>{
+  const {panel,maintenanceButton,maintenanceHost,container}=fixture();
+  panel.hass={language:'de',states:{},user:{is_admin:false}};
+  panel.panel={config:{gateways:[{id:'one',name:'First'},{id:'two',name:'Second'}]}};
+  assert.equal(maintenanceButton.hidden,true);
+  panel.hass={language:'de',states:{},user:{is_admin:true}};
+  assert.equal(maintenanceButton.hidden,false);
+  maintenanceButton.listeners.click();
+  assert.equal(container.hidden,true);assert.equal(maintenanceHost.hidden,false);
+  assert.deepEqual(JSON.parse(JSON.stringify(maintenanceHost.children[0].gateways)),[{id:'one',name:'First'},{id:'two',name:'Second'}]);
+  assert.equal(maintenanceHost.children[0].active,true);
+  panel.hass={language:'de',states:{},user:{is_admin:false}};
+  assert.equal(maintenanceHost.children[0].active,false);assert.equal(maintenanceHost.hidden,true);
 });

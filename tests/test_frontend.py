@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 from types import ModuleType, SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 
@@ -57,6 +57,7 @@ def environment(monkeypatch):
     package_name = "_drevos_frontend_test"
     package = module(package_name)
     package.__path__ = [str(DIRECTORY)]
+    module(package_name + ".maintenance", async_setup_maintenance=Mock())
     module(package_name + ".api", DrevosClient=lambda *args: client,
            DrevosError=GatewayError, DrevosAuthError=GatewayAuthError)
     module(package_name + ".coordinator", DrevosCoordinator=object)
@@ -96,11 +97,11 @@ async def test_local_modules_and_existing_card_resource_registered_once(environm
     e.hass.http.async_register_static_paths.assert_awaited_once()
     paths = e.hass.http.async_register_static_paths.call_args.args[0]
     assert {p[0] for p in paths} == {
-        "/drevos_static/drevos-smoker-card.js", "/drevos_static/drevos-smoker-panel.js", "/drevos_static/recipes"}
+        "/drevos_static/drevos-smoker-card.js", "/drevos_static/drevos-smoker-panel.js", "/drevos_static/recipes", "/drevos_static/drevos-maintenance.js"}
     assert all(Path(p[1]).exists() for p in paths)
     e.resources.async_create_item.assert_not_awaited()
     e.resources.async_update_item.assert_awaited_once_with("old", {
-        "res_type": "module", "url": "/drevos_static/drevos-smoker-card.js?v=0.3.0"})
+        "res_type": "module", "url": "/drevos_static/drevos-smoker-card.js?v=0.4.0"})
 
 
 @pytest.mark.asyncio
