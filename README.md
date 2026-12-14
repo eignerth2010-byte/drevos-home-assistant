@@ -1,5 +1,7 @@
 # Drevos Smoker for Home Assistant
 
+**Erweiterter Temperaturmodus:** Standard bleibt 120 °C. Bis 150 °C nur für entsprechend ausgerüstete Smart 20/30/50 mit erfüllten Herstellerbedingungen und hitzebeständiger Ersatz-Türdichtung. [Voraussetzungen und Bestätigungen](docs/EXTENDED-TEMPERATURE.de.md).
+
 **Neu in HA 0.4.0:** [Einrichtung & Wartung direkt in Home Assistant](docs/HA-MAINTENANCE.de.md): Displayvergleich, Temperaturadresssuche und ausdrücklich freigegebene Fernwartung für Administratoren. Pi-Gateway 0.2.0 oder neuer erforderlich.
 
 

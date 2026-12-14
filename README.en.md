@@ -1,5 +1,7 @@
 # Drevos Smoker – complete English guide
 
+**Extended temperature mode:** Standard stays at 120 °C. Up to 150 °C only for suitably equipped Smart 20/30/50 ovens meeting the manufacturer conditions with a heat-resistant replacement door seal. [Requirements and confirmations](docs/EXTENDED-TEMPERATURE.en.md).
+
 **New in HA 0.4.0:** [Setup & maintenance directly in Home Assistant](docs/HA-MAINTENANCE.en.md): display comparison, temperature-register discovery and explicit owner support grants for administrators. Requires Pi gateway 0.2.0 or newer.
 
 
