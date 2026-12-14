@@ -1,6 +1,6 @@
 """Small asynchronous client. Commands are deliberately never retried."""
-import asyncio
 from urllib.parse import urlsplit
+
 from aiohttp import ClientError, ClientSession, ClientTimeout
 
 
@@ -52,7 +52,7 @@ class DrevosClient:
                 if not isinstance(result, dict):
                     raise DrevosError("Invalid gateway response")
                 return result
-        except (ClientError, asyncio.TimeoutError, ValueError):
+        except (TimeoutError, ClientError, ValueError):
             raise DrevosError("Gateway connection or response failed") from None
 
     async def info(self):
@@ -61,13 +61,16 @@ class DrevosClient:
     async def state(self):
         return await self.request("GET", "state")
 
-    async def command(self, name, value):
+    async def command(self, name, value, *, thermal_authorization=None):
         # Shared by every entity/card using this config entry. Refuse overlapping
         # commands before the first await; never wait in a lock or retry them.
         if self._command_in_flight:
             raise DrevosBusyError("Another command is still in progress")
         self._command_in_flight = True
         try:
-            return await self.request("POST", "command", {"name": name, "value": str(value)})
+            payload = {"name": name, "value": str(value)}
+            if thermal_authorization is not None:
+                payload["thermalAuthorization"] = thermal_authorization
+            return await self.request("POST", "command", payload)
         finally:
             self._command_in_flight = False

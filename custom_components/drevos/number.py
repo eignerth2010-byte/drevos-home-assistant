@@ -1,5 +1,6 @@
-"""Bounded setpoints; setting a positive value never starts heat or smoke."""
-from homeassistant.components.number import NumberEntity, NumberMode, NumberDeviceClass
+"""Bounded setpoints; enabling heat remains a separate explicit request."""
+from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
+
 from .const import NUMBERS
 from .entity import DrevosEntity
 
@@ -24,6 +25,12 @@ class DrevosNumber(DrevosEntity, NumberEntity):
         self._attr_icon = icon
         if unit == "°C":
             self._attr_device_class = NumberDeviceClass.TEMPERATURE
+
+    @property
+    def native_max_value(self):
+        if self.key == "kammertemperatur_soll":
+            return self.extra_state_attributes["drevos_chamber_max_c"]
+        return self._attr_native_max_value
 
     @property
     def native_value(self):
