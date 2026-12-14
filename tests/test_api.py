@@ -137,3 +137,12 @@ async def test_cancelled_command_is_not_retried_and_does_not_leave_client_locked
     assert len(commands) == 1
     assert await client.command("luefter", "OFF") == {"available": True}
     assert len(commands) == 2
+
+
+@pytest.mark.asyncio
+async def test_protected_authorization_goes_only_in_the_single_command_body(delayed_endpoint):
+    client, _, release, commands, _ = delayed_endpoint
+    release.set()
+    proof = "a" * 32
+    assert await client.command("kammertemperatur_soll", "150", thermal_authorization=proof) == {"available": True}
+    assert commands == [{"name": "kammertemperatur_soll", "value": "150", "thermalAuthorization": proof}]

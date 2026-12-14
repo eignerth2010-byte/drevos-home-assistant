@@ -129,6 +129,9 @@
     },
     "command_failed": {
       "message": "Der Befehl ist fehlgeschlagen oder sein Ergebnis ist unklar. Prüfe vor einem erneuten Versuch den aktuellen Ofenzustand; der Befehl wird nicht automatisch wiederholt."
+    },
+    "thermal_confirmation_required": {
+      "message": "Im erweiterten Modus die Kammer-Solltemperatur und den Heizungsstart über die Drevos-Karte mit jeweils zwei Bestätigungen bedienen. Reguläre HA-Dienste und Automationen können diese Bestätigungen nicht ersetzen."
     }
   }
 }

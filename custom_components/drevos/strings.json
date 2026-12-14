@@ -129,6 +129,9 @@
     },
     "command_failed": {
       "message": "The command failed or its outcome is uncertain. Check the current oven state before trying again; the command is not repeated automatically."
+    },
+    "thermal_confirmation_required": {
+      "message": "In extended mode use the Drevos card to set the chamber target and start heating with two confirmations each. Regular HA services and automations cannot replace these confirmations."
     }
   }
 }

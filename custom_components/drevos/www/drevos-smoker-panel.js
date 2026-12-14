@@ -1,6 +1,6 @@
 /* Drevos Smoker Panel — MIT License; see ../LICENSE. */
-import './drevos-smoker-card.js?v=0.4.0';
-import './drevos-maintenance.js?v=0.4.0';
+import './drevos-smoker-card.js?v=0.5.0';
+import './drevos-maintenance.js?v=0.5.0';
 
 class DrevosSmokerPanel extends HTMLElement {
   constructor() {

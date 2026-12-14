@@ -1,8 +1,10 @@
 """One coordinated update for every entity; stale states become unavailable."""
 from datetime import timedelta
-from homeassistant.exceptions import HomeAssistantError, ConfigEntryAuthFailed
+
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from .api import DrevosError, DrevosAuthError, DrevosBusyError, DrevosRejectedError
+
+from .api import DrevosAuthError, DrevosBusyError, DrevosError, DrevosRejectedError
 from .const import DOMAIN
 
 
@@ -24,6 +26,13 @@ class DrevosCoordinator(DataUpdateCoordinator):
             raise UpdateFailed("Drevos gateway unavailable") from None
 
     async def command(self, name, value):
+        # A regular HA service/automation cannot supply the interactive proofs.
+        # The gateway independently enforces this against races and old clients.
+        if (self.data or {}).get("thermal_mode") == "extended" and (
+                name == "kammertemperatur_soll" or name == "heizelement" and str(value) == "ON"):
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="thermal_confirmation_required"
+            )
         try:
             data = await self.client.command(name, value)
             self.async_set_updated_data(data)

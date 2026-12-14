@@ -58,6 +58,7 @@ def environment(monkeypatch):
     package = module(package_name)
     package.__path__ = [str(DIRECTORY)]
     module(package_name + ".maintenance", async_setup_maintenance=Mock())
+    module(package_name + ".thermal", async_setup_thermal=Mock())
     module(package_name + ".api", DrevosClient=lambda *args: client,
            DrevosError=GatewayError, DrevosAuthError=GatewayAuthError)
     module(package_name + ".coordinator", DrevosCoordinator=object)
@@ -101,7 +102,7 @@ async def test_local_modules_and_existing_card_resource_registered_once(environm
     assert all(Path(p[1]).exists() for p in paths)
     e.resources.async_create_item.assert_not_awaited()
     e.resources.async_update_item.assert_awaited_once_with("old", {
-        "res_type": "module", "url": "/drevos_static/drevos-smoker-card.js?v=0.4.0"})
+        "res_type": "module", "url": "/drevos_static/drevos-smoker-card.js?v=0.5.0"})
 
 
 @pytest.mark.asyncio

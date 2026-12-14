@@ -1,6 +1,9 @@
 """Shared device identity and availability."""
+import re
+
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+
 from .const import DOMAIN
 
 
@@ -27,5 +30,18 @@ class DrevosEntity(CoordinatorEntity):
 
     @property
     def extra_state_attributes(self):
-        return {"drevos_key": self.key, "drevos_gateway_id": self.coordinator.info["id"],
-                "drevos_device_name": self.coordinator.info["name"]}
+        attributes = {"drevos_key": self.key, "drevos_gateway_id": self.coordinator.info["id"],
+                      "drevos_device_name": self.coordinator.info["name"]}
+        if self.key == "kammertemperatur_soll":
+            data = self.coordinator.data or {}
+            supported = (type(self.coordinator.info.get("thermal_version")) is int
+                         and self.coordinator.info["thermal_version"] == 1)
+            extended = (supported and data.get("thermal_mode") == "extended"
+                        and data.get("chamber_max_c") == 150
+                        and isinstance(data.get("thermal_revision"), str)
+                        and re.fullmatch(r"[a-f0-9]{32}", data["thermal_revision"]) is not None)
+            attributes.update(drevos_thermal_supported=supported,
+                              drevos_thermal_mode="extended" if extended else "standard",
+                              drevos_chamber_max_c=150 if extended else 120,
+                              drevos_thermal_revision=data.get("thermal_revision", "") if extended else "")
+        return attributes
